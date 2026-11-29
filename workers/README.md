@@ -8,7 +8,7 @@ The CMS supports one-source quick publishing for both News & Articles and Portfo
 2. Add a Worker secret named OPENAI_API_KEY containing your OpenAI API key. Optionally add a variable OPENAI_MODEL (default: gpt-4.1-mini).
 3. Deploy the Worker and copy its HTTPS URL.
 4. Open https://imankeyhanfard.github.io/admin/, choose AI Editorial Assistant, enter the Worker URL, and click Save endpoint. The URL is stored only in this browser's local storage.
-5. In News and Articles or Portfolio Projects, create an entry, paste the source into the first field, keep AI generation enabled, optionally add a source URL or media, and save. AI-generated entries are automatically saved as drafts for editorial review. Verify names, dates, figures, attribution and source fidelity, then publish manually when ready.
+5. In News and Articles or Portfolio Projects, create an entry, paste the source into the first field, keep AI generation enabled, optionally add a source URL or media, and save. AI-generated entries are automatically saved as drafts for editorial review. The AI fills a project date only when an explicit date appears in the source; it never substitutes the current date. Publication date remains unset until editorial approval. Verify names, dates, figures, attribution and source fidelity, then publish manually when ready.
 
 ## Safeguards
 
