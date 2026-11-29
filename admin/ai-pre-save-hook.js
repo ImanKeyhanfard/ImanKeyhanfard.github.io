@@ -24,12 +24,14 @@
         })});
         if(!response.ok){let detail="";try{detail=(await response.json()).error||"";}catch(_){}throw new Error("AI generation failed (HTTP "+response.status+"). "+detail+" Nothing was saved.");}
         const g=await response.json();
+        // AI-generated material must be reviewed before publication; never invent source dates.
+        if(data.get("status")==="published") data=data.set("status","draft");
         const fill=(field,value)=>{if(!has(data.get(field))&&has(value))data=data.set(field,value);};
         const fillList=(field,value)=>{const old=data.get(field);if(!old||(old.size??old.length??0)===0){const arr=asList(value);if(arr.length)data=data.set(field,arr);}};
         if(collection==="posts"){
           for(const f of ["title_en","title_fa","subtitle_en","subtitle_fa","excerpt_en","excerpt_fa","body_en","body_fa","category","image_alt","seo_title_en","seo_title_fa","seo_description_en","seo_description_fa"])fill(f,g[f]);
           fill("slug",g.slug||slugify(g.title_en||g.title_fa));fill("section",g.section||"work");
-          fill("author","Iman Keyhanfard");fill("publication_date",new Date().toISOString());
+          fill("author","Iman Keyhanfard");fill("publication_date",g.publication_date);
           fillList("tags",g.tags_en);fillList("tags_fa",g.tags_fa);
         } else {
           fill("title_en",g.title_en);fill("title_fa",g.title_fa);
@@ -37,7 +39,7 @@
           fill("description_en",g.description_en);fill("description_fa",g.description_fa);fill("image_alt",g.image_alt_en);
           fill("slug",g.slug||slugify(g.title_en||g.title_fa));fill("section","work");
           fillList("tags",g.tags_en);fillList("tags_fa",g.tags_fa);fillList("gallery_caption_en",g.caption_en);fillList("gallery_caption_fa",g.caption_fa);
-          fill("date",new Date().toISOString().slice(0,10));fill("project_type","other");
+          fill("date",g.date);fill("project_type",g.project_type);
         }
       }
       data=data.set("ai_source_text","").set("ai_generate_on_save",false);
