@@ -40,7 +40,9 @@
           fill("slug",g.slug||slugify(g.title_en||g.title_fa));fill("section","work");
           fillList("tags",g.tags_en);fillList("tags_fa",g.tags_fa);fillList("gallery_caption_en",g.caption_en);fillList("gallery_caption_fa",g.caption_fa);
           fill("date",g.date);fill("project_type",g.project_type);
+          if(!has(data.get("title_en"))||!has(data.get("title_fa"))||!has(data.get("description_en"))||!has(data.get("description_fa")))throw new Error("AI did not return all required portfolio fields. Nothing was saved; check the source and retry.");
         }
+        if(collection==="posts"&&(!has(data.get("title_en"))||!has(data.get("title_fa"))||!has(data.get("body_en"))||!has(data.get("body_fa"))))throw new Error("AI did not return all required article fields. Nothing was saved; check the source and retry.");
       }
       data=data.set("ai_source_text","").set("ai_generate_on_save",false);
       if(!has(data.get("title_en")))throw new Error("Paste source text with AI generation enabled, or enter an English headline.");
