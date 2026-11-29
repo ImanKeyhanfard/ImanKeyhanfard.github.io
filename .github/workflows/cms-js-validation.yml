@@ -1,0 +1,36 @@
+name: CMS JavaScript validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "admin/**/*.js"
+      - "workers/**/*.js"
+      - "worker/**/*.js"
+      - ".github/workflows/cms-js-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "admin/**/*.js"
+      - "workers/**/*.js"
+      - "worker/**/*.js"
+      - ".github/workflows/cms-js-validation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate CMS browser scripts
+        run: |
+          node --check admin/ai-pre-save-hook.js
+          node --check admin/ai-assistant.js
+      - name: Validate Worker modules
+        run: |
+          node --input-type=module --check < workers/ai-content-worker.js
+          node --input-type=module --check < worker/ai-editorial-assistant.js
