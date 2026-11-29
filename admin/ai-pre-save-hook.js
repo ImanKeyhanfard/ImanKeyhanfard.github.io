@@ -45,7 +45,7 @@
       data=data.set("ai_source_text","").set("ai_generate_on_save",false);
       if(!has(data.get("title_en")))throw new Error("Paste source text with AI generation enabled, or enter an English headline.");
       if(!has(data.get("slug")))data=data.set("slug",slugify(data.get("title_en")));
-      if(collection==="posts"){if(!has(data.get("section")))data=data.set("section","work");if(!has(data.get("author")))data=data.set("author","Iman Keyhanfard");if(!has(data.get("publication_date")))data=data.set("publication_date",new Date().toISOString());}
+      if(collection==="posts"){if(!has(data.get("section")))data=data.set("section","work");if(!has(data.get("author")))data=data.set("author","Iman Keyhanfard");}
       return data;
     }
   });
