@@ -31,7 +31,7 @@
         if(collection==="posts"){
           for(const f of ["title_en","title_fa","subtitle_en","subtitle_fa","excerpt_en","excerpt_fa","body_en","body_fa","category","image_alt","seo_title_en","seo_title_fa","seo_description_en","seo_description_fa"])fill(f,g[f]);
           fill("slug",g.slug||slugify(g.title_en||g.title_fa));fill("section",g.section||"work");
-          fill("author","Iman Keyhanfard");fill("publication_date",g.publication_date);
+          fill("author","Iman Keyhanfard");
           fillList("tags",g.tags_en);fillList("tags_fa",g.tags_fa);
         } else {
           fill("title_en",g.title_en);fill("title_fa",g.title_fa);
