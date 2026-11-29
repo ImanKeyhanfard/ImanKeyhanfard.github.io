@@ -22,9 +22,9 @@ const schema = {
     tags_fa:{type:"array",items:{type:"string"}},
     image_alt_en:{type:"string"}, seo_title_en:{type:"string"}, seo_title_fa:{type:"string"},
     seo_description_en:{type:"string"}, seo_description_fa:{type:"string"},
-    caption_en:{type:"string"}, caption_fa:{type:"string"}, section:{type:"string"}
+    caption_en:{type:"string"}, caption_fa:{type:"string"}, section:{type:"string"}, date:{type:"string"}, project_type:{type:"string"}
   },
-  required:["title_en","title_fa","slug","alternate_title_en","alternate_title_fa","headline_en","headline_fa","subtitle_en","subtitle_fa","excerpt_en","excerpt_fa","body_en","body_fa","description_en","description_fa","category","tags_en","tags_fa","image_alt_en","seo_title_en","seo_title_fa","seo_description_en","seo_description_fa","caption_en","caption_fa","section"]
+  required:["title_en","title_fa","slug","alternate_title_en","alternate_title_fa","headline_en","headline_fa","subtitle_en","subtitle_fa","excerpt_en","excerpt_fa","body_en","body_fa","description_en","description_fa","category","tags_en","tags_fa","image_alt_en","seo_title_en","seo_title_fa","seo_description_en","seo_description_fa","caption_en","caption_fa","section","date","project_type"]
 };
 export default {
   async fetch(request, env) {
@@ -48,6 +48,8 @@ export default {
         "For body fields, use concise HTML paragraphs only; no scripts, styles or markdown fences.",
         "Use concise natural headlines, factual tags, and a short ASCII URL slug.",
         "Set section to work. Set category to a short neutral topic label.",
+        "If the source explicitly gives an event/project date, return date as YYYY-MM-DD; otherwise return an empty string. Never use today\u2019s date or infer a date.",
+        "Set project_type to a short neutral description only when supported by the source; otherwise return an empty string.",
         isPost ? "This is a NEWS ARTICLE. body_en and body_fa must be faithful publishable versions of the supplied material, not invented expansions." : "This is a PORTFOLIO ENTRY. Descriptions must explain only the supplied work and context."
       ].join(" ");
       const response = await fetch("https://api.openai.com/v1/chat/completions", {
