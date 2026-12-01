@@ -186,16 +186,16 @@ collections:
       - { name: slug, label: Project slug (optional with AI), widget: string, required: false }
       - { name: section, label: Section, widget: string, default: work }
       - { name: project_type, label: Media type, widget: select, options: [video, photo, article, interview, audio, research, translation, other, LinkedIn post], default: other }
-      - { name: role_en, label: Role EN, widget: text }
-      - { name: role_fa, label: Role FA, widget: text }
-      - { name: description_en, label: Description EN, widget: richtext }
-      - { name: description_fa, label: Description FA, widget: richtext }
-      - { name: alternate_title_en, label: Alternate headline EN, widget: string }
-      - { name: alternate_title_fa, label: Alternate headline FA, widget: string }
-      - { name: thumbnail, label: Cover image, widget: image }
-      - { name: image_alt, label: Image alt text, widget: string }
-      - { name: gallery, label: Photo gallery, widget: list, field: { label: Image, name: image, widget: image } }
-      - { name: gallery_alt, label: Gallery alt text, widget: list }
+      - { name: role_en, label: Role EN, widget: text, required: false }
+      - { name: role_fa, label: Role FA, widget: text, required: false }
+      - { name: description_en, label: Description EN, widget: richtext, required: false }
+      - { name: description_fa, label: Description FA, widget: richtext, required: false }
+      - { name: alternate_title_en, label: Alternate headline EN, widget: string, required: false }
+      - { name: alternate_title_fa, label: Alternate headline FA, widget: string, required: false }
+      - { name: thumbnail, label: Cover image, widget: image, required: false }
+      - { name: image_alt, label: Image alt text, widget: string, required: false }
+      - { name: gallery, label: Photo gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
+      - { name: gallery_alt, label: Gallery alt text, widget: list, required: false }
       - { name: gallery_caption_en, label: Gallery captions EN, widget: list, required: false }
       - { name: gallery_caption_fa, label: Gallery captions FA, widget: list, required: false }
       - { name: video_url, label: Video file or direct video URL, widget: file, required: false, accept: video/mp4,video/webm,video/quicktime, media_folder: /media/videos, public_folder: /media/videos }
@@ -205,7 +205,7 @@ collections:
       - { name: tags, label: Tags EN, widget: list, required: false }
       - { name: order, label: Display order, widget: number, value_type: int, default: 0 }
       - { name: featured, label: Feature on homepage, widget: boolean, default: false }
-      - { name: status, label: Status, widget: select, options: [draft, published], default: published }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
 
   - name: posts
     label: News and Articles
@@ -241,7 +241,7 @@ collections:
       - { name: publication_date, label: Publication date, widget: datetime, required: false }
       - { name: featured, label: Feature on homepage, widget: boolean, required: false }
       - { name: order, label: Display order, widget: number, value_type: int, required: false }
-      - { name: status, label: Status, widget: select, options: [draft, published], default: published }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
 
   - name: sections
     label: Website Sections
