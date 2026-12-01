@@ -36,7 +36,7 @@
         } else {
           fill("title_en",g.title_en);fill("title_fa",g.title_fa);
           fill("alternate_title_en",g.alternate_title_en||g.headline_en);fill("alternate_title_fa",g.alternate_title_fa||g.headline_fa);
-          fill("description_en",g.description_en);fill("description_fa",g.description_fa);fill("image_alt",g.image_alt_en);
+          fill("description_en",g.description_en);fill("description_fa",g.description_fa);fill("role_en",g.role_en);fill("role_fa",g.role_fa);fill("image_alt",g.image_alt_en);
           fill("slug",g.slug||slugify(g.title_en||g.title_fa));fill("section","work");
           fillList("tags",g.tags_en);fillList("tags_fa",g.tags_fa);fillList("gallery_caption_en",g.caption_en);fillList("gallery_caption_fa",g.caption_fa);
           fill("date",g.date);fill("project_type",g.project_type);
@@ -45,9 +45,19 @@
         if(collection==="posts"&&(!has(data.get("title_en"))||!has(data.get("title_fa"))||!has(data.get("body_en"))||!has(data.get("body_fa"))))throw new Error("AI did not return all required article fields. Nothing was saved; check the source and retry.");
       }
       data=data.set("ai_source_text","").set("ai_generate_on_save",false);
-      if(!has(data.get("title_en")))throw new Error("Paste source text with AI generation enabled, or enter an English headline.");
+      if(!has(data.get("title_en")))throw new Error("Enter an English title or headline before saving.");
       if(!has(data.get("slug")))data=data.set("slug",slugify(data.get("title_en")));
-      if(collection==="posts"){if(!has(data.get("section")))data=data.set("section","work");if(!has(data.get("author")))data=data.set("author","Iman Keyhanfard");}
+      if(collection==="posts"){
+        if(!has(data.get("section")))data=data.set("section","work");
+        if(!has(data.get("author")))data=data.set("author","Iman Keyhanfard");
+        if(data.get("status")==="published"){
+          const missing=["title_fa","slug","body_en","body_fa"].filter(f=>!has(data.get(f)));
+          if(missing.length)throw new Error("Cannot publish this article yet. Complete "+missing.join(", ")+". Save it as a draft until the bilingual text is verified.");
+        }
+      } else if(data.get("status")==="published"){
+        const missing=["title_fa","slug","description_en","description_fa"].filter(f=>!has(data.get(f)));
+        if(missing.length)throw new Error("Cannot publish this portfolio item yet. Complete "+missing.join(", ")+". Save it as a draft until the bilingual details are verified.");
+      }
       return data;
     }
   });
