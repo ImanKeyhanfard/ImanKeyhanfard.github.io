@@ -1,11 +1,11 @@
 {
-  "organization_en": "H2 Media / RT · Viory",
-  "organization_fa": "H2 Media / RT · Viory",
+  "organization_en": "H2 Media",
+  "organization_fa": "H2 Media",
   "role_en": "Senior News Producer · Field Production & Editorial Coordination",
   "role_fa": "تهیه‌کننده ارشد خبر · تولید میدانی و هماهنگی تحریریه",
-  "period": "Jan 2025 — Present",
-  "description_en": "Supports international news coverage and video production for RT and Viory from H2 Media’s Tehran operation. Work includes story development, crew and access coordination, interview planning, translation, shot lists, background notes and delivery of news and feature packages.",
-  "description_fa": "پشتیبانی از پوشش اخبار بین‌المللی و تولید ویدئو برای RT و Viory از دفتر تهران H2 Media؛ شامل توسعه سوژه، هماهنگی گروه و دسترسی، برنامه‌ریزی مصاحبه، ترجمه، فهرست نماها، یادداشت‌های پیش‌زمینه و تحویل بسته‌های خبری و گزارشی.",
+  "period": "Dec 2024 — Present",
+  "description_en": "Supports international news coverage and video production from H2 Media’s Tehran operation. Work includes story development, crew and access coordination, interview planning, translation, shot lists, background notes and delivery of news and feature packages.",
+  "description_fa": "پشتیبانی از پوشش اخبار بین‌المللی و تولید ویدئو از دفتر تهران H2 Media؛ شامل توسعه سوژه، هماهنگی گروه و دسترسی، برنامه‌ریزی مصاحبه، ترجمه، فهرست نماها، یادداشت‌های پیش‌زمینه و تحویل بسته‌های خبری و گزارشی.",
   "capabilities_en": [
     "Field assignment planning and coordination",
     "Interview research, booking and on-location production",
@@ -22,11 +22,12 @@
   ],
   "order": 1,
   "visible": true,
-  "tab_en": "H2 MEDIA · RT · VIORY",
-  "tab_fa": "H2 MEDIA · RT · VIORY",
+  "tab_en": "H2 MEDIA",
+  "tab_fa": "H2 MEDIA",
   "image": "iman-field.jpg",
   "image_alt": "Iman Keyhanfard working in field production",
   "image_caption": "FIELD PRODUCTION · TEHRAN",
   "client_value_en": "International newsrooms can commission Tehran-based field production support: local research, contributor coordination, interview arrangements, crew and access planning, Persian–English editorial support, shot lists and structured handover to editors.",
-  "client_value_fa": "تحریریه‌های بین‌المللی می‌توانند پشتیبانی تولید میدانی در تهران سفارش دهند: پژوهش محلی، هماهنگی افراد و مصاحبه‌شوندگان، برنامه‌ریزی گروه و دسترسی، پشتیبانی تحریریه‌ای فارسی–انگلیسی، فهرست نماها و تحویل ساختارمند به تدوینگر."
+  "client_value_fa": "تحریریه‌های بین‌المللی می‌توانند پشتیبانی تولید میدانی در تهران سفارش دهند: پژوهش محلی، هماهنگی افراد و مصاحبه‌شوندگان، برنامه‌ریزی گروه و دسترسی، پشتیبانی تحریریه‌ای فارسی–انگلیسی، فهرست نماها و تحویل ساختارمند به تدوینگر.",
+  "record_id": "01-h2-media"
 }
